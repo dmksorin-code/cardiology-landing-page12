@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Cardiology consultations for hypertension, palpitations, preventive heart health, and second opinions." />
+  <title>Cardiology Clinic — Consultations & Heart Check-ups</title>
+  <style>
+    :root{
+      --bg:#0b1220; --card:#101a33; --text:#eaf0ff; --muted:#b7c4ff;
+      --brand:#4da3ff; --brand2:#34d399; --border:rgba(255,255,255,.12);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:16px;
+      --max:1080px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:var(--sans);color:var(--text);background:
+      radial-gradient(1200px 600px at 20% 0%, rgba(77,163,255,.20), transparent 55%),
+      radial-gradient(1200px 600px at 80% 0%, rgba(52,211,153,.18), transparent 55%),
+      var(--bg);
+      line-height:1.5;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max);margin:0 auto;padding:28px 18px 64px;}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:linear-gradient(to bottom, rgba(11,18,32,.92), rgba(11,18,32,.65));backdrop-filter: blur(8px);border-bottom:1px solid var(--border);padding:14px 18px;z-index:50}
+    header .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:var(--shadow)}
+    .brand-title{font-weight:700;letter-spacing:.2px}
+    nav{display:flex;gap:14px;flex-wrap:wrap}
+    nav a{opacity:.9;text-decoration:none;font-size:14px}
+    nav a:hover{opacity:1}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border-radius:12px;border:1px solid var(--border);text-decoration:none;cursor:pointer}
+    .btn.primary{background:linear-gradient(135deg, rgba(77,163,255,.9), rgba(52,211,153,.85));color:#06101f;border:0;font-weight:700}
+    .btn.ghost{background:rgba(255,255,255,.04)}
+    .hero{padding:44px 0 24px;display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:stretch}
+    @media (max-width: 900px){.hero{grid-template-columns:1fr;}}
+    .card{background:rgba(16,26,51,.75);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .hero .card{padding:22px}
+    h1{margin:0 0 10px;font-size:40px;line-height:1.1}
+    @media (max-width: 520px){h1{font-size:32px}}
+    .sub{color:var(--muted);margin:0 0 18px;font-size:16px}
+    .pill-row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px}
+    .pill{font-size:13px;color:var(--muted);border:1px solid var(--border);padding:8px 10px;border-radius:999px;background:rgba(255,255,255,.03)}
+    .cta-row{display:flex;gap:10px;flex-wrap:wrap}
+    .grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:14px;margin-top:14px}
+    @media (max-width: 900px){.grid{grid-template-columns:1fr;}}
+    h2{font-size:22px;margin:0 0 10px}
+    h3{margin:0 0 8px;font-size:18px}
+    p{margin:0 0 10px}
+    .muted{color:var(--muted)}
+    .list{margin:0;padding-left:18px}
+    .list li{margin:6px 0;color:var(--muted)}
+    section{margin-top:22px}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media (max-width: 900px){.split{grid-template-columns:1fr;}}
+    .pad{padding:18px}
+    .notice{border-left:4px solid rgba(255,200,87,.85);background:rgba(255,200,87,.08);padding:12px 12px;border-radius:12px;border:1px solid rgba(255,200,87,.25)}
+    .kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+    .kpi .box{padding:14px;border-radius:14px;border:1px solid var(--border);background:rgba(255,255,255,.03)}
+    .kpi .big{font-size:18px;font-weight:800}
+    .kpi .small{color:var(--muted);font-size:13px}
+    form{display:grid;gap:10px}
+    input, textarea{width:100%;padding:12px 12px;border-radius:12px;border:1px solid var(--border);background:rgba(0,0,0,.18);color:var(--text);outline:none}
+    textarea{min-height:110px;resize:vertical}
+    .foot{margin-top:26px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+    .mono{font-family:var(--mono)}
+    .tag{display:inline-block;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--border);font-size:12px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#top">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <div class="brand-title">Cardiology Clinic</div>
+        <div class="muted" style="font-size:12px">Consultations • ECG review • Preventive heart health</div>
+      </div>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a class="btn primary" href="#contact">Book an appointment</a>
+    </nav>
+  </header>
+
+  <main id="top" class="wrap">
+    <div class="hero">
+      <div class="card">
+        <h1>Cardiology consultations with a clear plan — not confusion.</h1>
+        <p class="sub">For hypertension, palpitations, preventive check-ups, and second opinions. Fast appointments, evidence-based guidance, and straightforward next steps.</p>
+
+        <div class="pill-row">
+          <span class="pill">Hypertension</span>
+          <span class="pill">Palpitations / Arrhythmia</span>
+          <span class="pill">Preventive check-up</span>
+          <span class="pill">ECG review</span>
+          <span class="pill">Second opinion</span>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn primary" href="#contact">Book now</a>
+          <a class="btn ghost" href="#services">See services</a>
+        </div>
+
+        <div class="kpi">
+          <div class="box">
+            <div class="big">Fast scheduling</div>
+            <div class="small">Same week when available</div>
+          </div>
+          <div class="box">
+            <div class="big">Clear next steps</div>
+            <div class="small">Tests, treatment, follow-up</div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px" class="notice">
+          <strong>Emergency notice:</strong>
+          <span class="muted"> If you have severe chest pain, fainting, stroke symptoms, or sudden breathing problems, call emergency services immediately.</span>
+        </div>
+      </div>
+
+      <div class="card pad">
+        <h2>Quick booking</h2>
+        <p class="muted">Send a message with your main symptom + age and we’ll suggest available time slots.</p>
+        <div class="grid" style="grid-template-columns:1fr; margin-top:10px">
+          <div class="card pad" style="background:rgba(255,255,255,.03);box-shadow:none">
+            <div class="tag">Location</div>
+            <p style="margin-top:8px"><strong>[City]</strong><br><span class="muted">[Clinic address or area]</span></p>
+          </div>
+          <div class="card pad" style="background:rgba(255,255,255,.03);box-shadow:none">
+            <div class="tag">Phone / WhatsApp</div>
+            <p style="margin-top:8px"><strong class="mono">[+40 …]</strong><br><span class="muted">Mon–Fri [09:00–18:00]</span></p>
+          </div>
+          <div class="card pad" style="background:rgba(255,255,255,.03);box-shadow:none">
+            <div class="tag">Email</div>
+            <p style="margin-top:8px"><strong class="mono">[email@domain.com]</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="services" class="card pad">
+      <h2>Services</h2>
+      <div class="split">
+        <div>
+          <h3>Consultations</h3>
+          <ul class="list">
+            <li>Hypertension evaluation & management</li>
+            <li>Palpitations / arrhythmia assessment</li>
+            <li>Non-emergency chest discomfort evaluation</li>
+            <li>Preventive cardiovascular risk assessment</li>
+            <li>Second opinion on ECG / test results</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What we focus on</h3>
+          <ul class="list">
+            <li>Explain findings in plain language</li>
+            <li>Prioritize evidence-based treatment</li>
+            <li>Step-by-step plan: tests → decisions → follow-up</li>
+            <li>Coordinate with your GP/other specialists when needed</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="grid">
+      <div class="card pad">
+        <h3>1) Intake</h3>
+        <p class="muted">Brief history (symptoms, medications, prior tests). Bring a list of current meds and past results if you have them.</p>
+      </div>
+      <div class="card pad">
+        <h3>2) Consultation</h3>
+        <p class="muted">Clinical evaluation + discussion of likely causes. ECG review when appropriate (and available).</p>
+      </div>
+      <div class="card pad">
+        <h3>3) Plan & follow-up</h3>
+        <p class="muted">Clear next steps: tests (if needed), lifestyle & medication guidance, and follow-up timeline.</p>
+      </div>
+    </section>
+
+    <section id="faq" class="card pad">
+      <h2>FAQ</h2>
+      <h3>Do I need a referral?</h3>
+      <p class="muted">[Write your local policy here — e.g., “No referral required” or “Referral required for insurance.”]</p>
+
+      <h3>What should I bring?</h3>
+      <p class="muted">List of medications, recent lab tests, ECG/Echo/Holter reports, and your questions (we’ll go through them).</p>
+
+      <h3>How long is the appointment?</h3>
+      <p class="muted">Typically 20–40 minutes depending on complexity.</p>
+    </section>
+
+    <section id="contact" class="card pad">
+      <h2>Contact / Booking</h2>
+      <p class="muted">Fill in the form and we’ll respond with available slots. (This form is a template — we’ll connect it to email/WhatsApp after publishing.)</p>
+
+      <div class="split">
+        <form name="booking" method="post" data-netlify="true">
+          <input type="hidden" name="form-name" value="booking" />
+          <input name="name" placeholder="Full name" required />
+          <input name="phone" placeholder="Phone / WhatsApp" required />
+          <input name="age" placeholder="Age" />
+          <input name="reason" placeholder="Main symptom / reason for visit" required />
+          <textarea name="details" placeholder="Any details (duration, triggers, meds, prior tests)…"></textarea>
+          <button class="btn primary" type="submit">Request appointment</button>
+        </form>
+
+        <div>
+          <div class="card pad" style="background:rgba(255,255,255,.03);box-shadow:none">
+            <h3>Clinic details</h3>
+            <p class="muted" style="margin-bottom:10px">Replace placeholders after deploy:</p>
+            <ul class="list">
+              <li><strong>Clinic/Doctor:</strong> [Name]</li>
+              <li><strong>City:</strong> [City]</li>
+              <li><strong>Address:</strong> [Address]</li>
+              <li><strong>Phone:</strong> [Phone]</li>
+              <li><strong>Email:</strong> [Email]</li>
+              <li><strong>Hours:</strong> [Hours]</li>
+            </ul>
+          </div>
+          <div class="notice" style="margin-top:12px">
+            <strong>Privacy:</strong> <span class="muted">Don’t include highly sensitive information in the form. For emergencies, call emergency services.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot">
+        <div>© <span id="y"></span> Cardiology Clinic. All rights reserved.</div>
+        <div style="margin-top:6px">Built as a simple landing page. <span class="muted">Hosting: Netlify / GitHub Pages compatible.</span></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
